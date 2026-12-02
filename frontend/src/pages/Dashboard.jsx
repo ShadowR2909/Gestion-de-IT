@@ -23,9 +23,9 @@ const Dashboard = () => {
 
       setStats(statsRes.data);
       setCounts({
-        clientes: clientesRes.data.count || clientesRes.data.length,
-        tecnicos: tecnicosRes.data.count || tecnicosRes.data.length,
-        equipos: equiposRes.data.count || equiposRes.data.length,
+        clientes: clientesRes.data.count ?? clientesRes.data.length,
+        tecnicos: tecnicosRes.data.count ?? tecnicosRes.data.length,
+        equipos: equiposRes.data.count ?? equiposRes.data.length,
       });
     } catch (error) {
       console.error('Error cargando dashboard:', error);
@@ -82,7 +82,6 @@ const Dashboard = () => {
                   <Icon className="h-6 w-6 text-white" />
                 </div>
               </div>
-              {/* Decorative circle */}
               <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-gray-50 rounded-full group-hover:bg-blue-50 transition-colors duration-300" />
             </div>
           );
@@ -95,9 +94,8 @@ const Dashboard = () => {
           <div className="h-8 w-1 bg-blue-600 rounded-full" />
           <h2 className="text-xl font-bold text-gray-800">Estado de Órdenes de Trabajo</h2>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Pendientes */}
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="flex items-center gap-4 p-4 rounded-2xl bg-amber-50/50 border border-amber-100">
             <div className="h-12 w-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
               <span className="text-xl font-bold">{stats?.pendientes || 0}</span>
@@ -108,7 +106,6 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {/* En Proceso */}
           <div className="flex items-center gap-4 p-4 rounded-2xl bg-blue-50/50 border border-blue-100">
             <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
               <span className="text-xl font-bold">{stats?.en_proceso || 0}</span>
@@ -119,7 +116,16 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {/* Finalizadas */}
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-orange-50/50 border border-orange-100">
+            <div className="h-12 w-12 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
+              <span className="text-xl font-bold">{stats?.esperando_repuesto || 0}</span>
+            </div>
+            <div>
+              <p className="font-bold text-orange-900">Esperando Repuesto</p>
+              <p className="text-sm text-orange-700">Pendiente de insumos</p>
+            </div>
+          </div>
+
           <div className="flex items-center gap-4 p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100">
             <div className="h-12 w-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
               <span className="text-xl font-bold">{stats?.finalizadas || 0}</span>
@@ -127,6 +133,26 @@ const Dashboard = () => {
             <div>
               <p className="font-bold text-emerald-900">Finalizadas</p>
               <p className="text-sm text-emerald-700">Listas para entrega</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+            <div className="h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
+              <span className="text-xl font-bold">{stats?.entregadas || 0}</span>
+            </div>
+            <div>
+              <p className="font-bold text-indigo-900">Entregadas</p>
+              <p className="text-sm text-indigo-700">Retiradas por cliente</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-red-50/50 border border-red-100">
+            <div className="h-12 w-12 rounded-full bg-red-100 flex items-center justify-center text-red-600">
+              <span className="text-xl font-bold">{stats?.canceladas || 0}</span>
+            </div>
+            <div>
+              <p className="font-bold text-red-900">Canceladas</p>
+              <p className="text-sm text-red-700">Órdenes anuladas</p>
             </div>
           </div>
         </div>

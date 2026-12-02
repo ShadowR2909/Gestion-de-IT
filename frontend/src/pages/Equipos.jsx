@@ -80,17 +80,22 @@ const Equipos = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const payload = {
+      ...formData,
+      numero_serie: formData.numero_serie?.trim() || null,
+    };
     try {
       if (editingEquipo) {
-        await updateEquipo(editingEquipo.id, formData);
+        await updateEquipo(editingEquipo.id, payload);
       } else {
-        await createEquipo(formData);
+        await createEquipo(payload);
       }
       handleCloseModal();
       loadData();
     } catch (error) {
       console.error('Error guardando equipo:', error);
-      alert('Error al guardar el equipo');
+      const detalle = error.response?.data ? JSON.stringify(error.response.data) : 'Error al guardar el equipo';
+      alert(detalle);
     }
   };
 

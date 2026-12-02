@@ -38,7 +38,16 @@ const Tecnicos = () => {
   const handleOpenModal = (tecnico = null) => {
     if (tecnico) {
       setEditingTecnico(tecnico);
-      setFormData(tecnico);
+      setFormData({
+        nombre: tecnico.nombre,
+        apellido: tecnico.apellido,
+        dni: tecnico.dni,
+        telefono: tecnico.telefono,
+        email: tecnico.email,
+        especialidad: tecnico.especialidad,
+        fecha_ingreso: tecnico.fecha_ingreso,
+        activo: tecnico.activo,
+      });
     } else {
       setEditingTecnico(null);
       setFormData({
@@ -72,7 +81,8 @@ const Tecnicos = () => {
       loadTecnicos();
     } catch (error) {
       console.error('Error guardando técnico:', error);
-      alert('Error al guardar el técnico');
+      const detalle = error.response?.data ? JSON.stringify(error.response.data) : 'Error al guardar el técnico';
+      alert(detalle);
     }
   };
 

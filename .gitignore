@@ -1,0 +1,12 @@
+
+# Entorno, dependencias y base provisoria
+.env
+backend/.env
+db.sqlite3
+backend/db.sqlite3
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/node_modules/
